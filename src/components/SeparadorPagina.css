@@ -1,0 +1,244 @@
+.separador-pagina {
+  position: relative;
+  width: 100vw;
+  height: clamp(110px, 14vw, 180px);
+  overflow: hidden;
+  margin: 20px 0;
+  margin-left: calc(50% - 50vw);
+  pointer-events: none;
+
+  --wave-blue-light: rgba(125, 211, 252, 0.42);
+  --wave-blue: rgba(37, 99, 235, 0.52);
+  --wave-blue-soft: rgba(59, 130, 246, 0.34);
+  --wave-cyan: rgba(34, 211, 238, 0.26);
+  --wave-purple: rgba(115, 36, 189, 0.56);
+  --wave-purple-soft: rgba(147, 51, 234, 0.34);
+  --wave-line: rgba(186, 230, 253, 0.9);
+  --wave-line-purple: rgba(216, 180, 254, 0.82);
+}
+
+.separador-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 18px 30px rgba(37, 99, 235, 0.18));
+}
+
+.wave {
+  transform-origin: center;
+}
+
+.wave-back {
+  opacity: 0.78;
+  animation: waveMoveBack 9s ease-in-out infinite alternate;
+}
+
+.wave-front {
+  opacity: 0.9;
+  animation: waveMoveFront 7s ease-in-out infinite alternate;
+}
+
+.wave-line {
+  opacity: 0.78;
+  filter: drop-shadow(0 0 8px rgba(125, 211, 252, 0.45));
+  animation: waveLineMove 6s ease-in-out infinite alternate;
+}
+
+.wave-line-two {
+  opacity: 0.5;
+  animation-delay: 1.2s;
+}
+
+.wave-line-bottom {
+  opacity: 0.45;
+  animation-delay: 0.6s;
+}
+
+.separador-glow {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(34px);
+  opacity: 0.55;
+  z-index: 0;
+}
+
+.separador-glow-uno {
+  width: 260px;
+  height: 80px;
+  left: 12%;
+  top: 45%;
+  background: rgba(59, 130, 246, 0.32);
+  animation: glowFloatOne 8s ease-in-out infinite alternate;
+}
+
+.separador-glow-dos {
+  width: 300px;
+  height: 90px;
+  right: 10%;
+  top: 42%;
+  background: rgba(147, 51, 234, 0.3);
+  animation: glowFloatTwo 9s ease-in-out infinite alternate;
+}
+
+.separador-particles span {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 0 14px rgba(125, 211, 252, 0.8);
+  opacity: 0.65;
+  animation: particleFloat 6s ease-in-out infinite alternate;
+}
+
+.separador-particles span:nth-child(1) {
+  left: 18%;
+  top: 50%;
+}
+
+.separador-particles span:nth-child(2) {
+  left: 34%;
+  top: 38%;
+  animation-delay: 0.8s;
+}
+
+.separador-particles span:nth-child(3) {
+  left: 58%;
+  top: 46%;
+  animation-delay: 1.4s;
+}
+
+.separador-particles span:nth-child(4) {
+  left: 74%;
+  top: 36%;
+  animation-delay: 2s;
+}
+
+.separador-particles span:nth-child(5) {
+  left: 86%;
+  top: 52%;
+  animation-delay: 2.6s;
+}
+
+body.light .separador-pagina {
+  --wave-blue-light: rgba(96, 165, 250, 0.36);
+  --wave-blue: rgba(37, 99, 235, 0.42);
+  --wave-blue-soft: rgba(59, 130, 246, 0.28);
+  --wave-cyan: rgba(34, 211, 238, 0.22);
+  --wave-purple: rgba(115, 36, 189, 0.42);
+  --wave-purple-soft: rgba(147, 51, 234, 0.28);
+  --wave-line: rgba(37, 99, 235, 0.45);
+  --wave-line-purple: rgba(147, 51, 234, 0.46);
+}
+
+body.dark .separador-pagina {
+  --wave-blue-light: rgba(125, 211, 252, 0.42);
+  --wave-blue: rgba(37, 99, 235, 0.58);
+  --wave-blue-soft: rgba(59, 130, 246, 0.38);
+  --wave-cyan: rgba(34, 211, 238, 0.3);
+  --wave-purple: rgba(147, 51, 234, 0.58);
+  --wave-purple-soft: rgba(168, 85, 247, 0.36);
+  --wave-line: rgba(186, 230, 253, 0.95);
+  --wave-line-purple: rgba(216, 180, 254, 0.9);
+}
+
+@keyframes waveMoveBack {
+  from {
+    transform: translateX(-16px) translateY(3px) scaleY(1);
+  }
+
+  to {
+    transform: translateX(16px) translateY(-5px) scaleY(1.03);
+  }
+}
+
+@keyframes waveMoveFront {
+  from {
+    transform: translateX(18px) translateY(0) scaleY(1);
+  }
+
+  to {
+    transform: translateX(-18px) translateY(6px) scaleY(1.04);
+  }
+}
+
+@keyframes waveLineMove {
+  from {
+    transform: translateX(-12px);
+  }
+
+  to {
+    transform: translateX(12px);
+  }
+}
+
+@keyframes glowFloatOne {
+  from {
+    transform: translateX(0) translateY(0);
+  }
+
+  to {
+    transform: translateX(55px) translateY(-14px);
+  }
+}
+
+@keyframes glowFloatTwo {
+  from {
+    transform: translateX(0) translateY(0);
+  }
+
+  to {
+    transform: translateX(-55px) translateY(16px);
+  }
+}
+
+@keyframes particleFloat {
+  from {
+    transform: translateY(0) scale(1);
+    opacity: 0.45;
+  }
+
+  to {
+    transform: translateY(-16px) scale(1.2);
+    opacity: 0.9;
+  }
+}
+
+@media (max-width: 768px) {
+  .separador-pagina {
+    height: 105px;
+    margin: 12px 0;
+    margin-left: calc(50% - 50vw);
+  }
+}
+
+/* ============================= */
+/* SEPARADOR OPTIMIZADO MOBILE */
+/* ============================= */
+
+@media (max-width: 768px) {
+  .separador-pagina {
+    height: 80px !important;
+    margin: 8px 0 !important;
+    margin-left: calc(50% - 50vw) !important;
+  }
+
+  .wave,
+  .wave-back,
+  .wave-front,
+  .wave-line,
+  .wave-line-two,
+  .wave-line-bottom {
+    animation: none !important;
+  }
+
+  .separador-glow,
+  .separador-particles {
+    display: none !important;
+  }
+
+  .separador-svg {
+    filter: none !important;
+  }
+}
