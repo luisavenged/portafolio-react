@@ -1,0 +1,70 @@
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+/* Punto central — sigue el mouse al instante */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--primary);
+  box-shadow: 0 0 10px var(--primary), 0 0 20px var(--primary);
+  transition: width 0.2s ease, height 0.2s ease,
+              background 0.2s ease, box-shadow 0.2s ease,
+              opacity 0.2s ease;
+}
+
+/* Ring que sigue con retraso (lag via JS lerp) */
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid var(--primary);
+  opacity: 0.55;
+  transition: width 0.25s ease, height 0.25s ease,
+              border-color 0.25s ease, opacity 0.25s ease,
+              background 0.25s ease;
+}
+
+/* Hover sobre elementos interactivos */
+.cursor-dot.hovering {
+  width: 6px;
+  height: 6px;
+  background: var(--secondary);
+  box-shadow: 0 0 12px var(--secondary), 0 0 24px var(--secondary);
+}
+
+.cursor-ring.hovering {
+  width: 52px;
+  height: 52px;
+  border-color: var(--secondary);
+  opacity: 0.4;
+  background: rgba(192, 132, 252, 0.06);
+}
+
+/* Click */
+.cursor-dot.clicking {
+  width: 5px;
+  height: 5px;
+  opacity: 0.7;
+}
+
+.cursor-ring.clicking {
+  width: 28px;
+  height: 28px;
+  opacity: 0.8;
+  border-width: 2px;
+}
+
+/* Solo en desktop — en mobile y touch no tiene sentido */
+@media (max-width: 768px), (hover: none) {
+  .cursor-dot,
+  .cursor-ring {
+    display: none !important;
+  }
+}

@@ -10,6 +10,8 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 import Services from './components/Services'
 import SeparadorPagina from './components/SeparadorPagina'
+import Particles from './components/Particles'
+import CustomCursor from './components/CustomCursor'
 
 function App() {
   const [darkMode, setDarkMode] = useState(true)
@@ -26,13 +28,23 @@ function App() {
       entries => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
+            // Stagger: detecta el índice del elemento dentro de su padre
+            const siblings = Array.from(
+              entry.target.parentElement.querySelectorAll('.reveal')
+            )
+            const index = siblings.indexOf(entry.target)
+
+            // Solo aplica stagger si hay más de 1 hermano (grids, listas)
+            const delay = siblings.length > 1 ? index * 0.11 : 0
+            entry.target.style.transitionDelay = `${delay}s`
+
             entry.target.classList.add('show')
             observer.unobserve(entry.target)
           }
         })
       },
       {
-        threshold: 0.15
+        threshold: 0.12,
       }
     )
 
@@ -49,6 +61,12 @@ function App() {
 
       <div className="background-blur blur-one"></div>
       <div className="background-blur blur-two"></div>
+
+      {/* Cursor personalizado */}
+      <CustomCursor />
+
+      {/* Partículas flotantes ambientales */}
+      <Particles count={30} />
 
       <Navbar
         darkMode={darkMode}

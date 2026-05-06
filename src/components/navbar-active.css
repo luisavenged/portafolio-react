@@ -1,0 +1,75 @@
+/* ============================================= */
+/* NAVBAR ACTIVO — agregar en App.css            */
+/* Reemplaza o extiende los estilos de .nav-links a */
+/* ============================================= */
+
+/* Link base — reemplaza el .nav-links a actual */
+.nav-link {
+  position: relative;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  transition: color 0.22s ease;
+  padding-bottom: 3px;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+}
+
+/* Estado activo */
+.nav-link.active {
+  color: var(--primary);
+}
+
+/* Indicador subrayado animado */
+.nav-indicator {
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  animation: indicatorIn 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes indicatorIn {
+  from {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  to {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+/* Mobile: indicador en lado izquierdo en vez de subrayado */
+@media (max-width: 900px) {
+  .nav-link.active {
+    color: var(--primary);
+  }
+
+  .nav-indicator {
+    top: 50%;
+    bottom: auto;
+    left: -14px;
+    width: 4px;
+    height: 18px;
+    border-radius: 999px;
+    transform: translateY(-50%);
+    animation: indicatorInMobile 0.25s ease both;
+  }
+
+  @keyframes indicatorInMobile {
+    from {
+      opacity: 0;
+      transform: translateY(-50%) scaleY(0);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(-50%) scaleY(1);
+    }
+  }
+}

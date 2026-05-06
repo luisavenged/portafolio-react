@@ -1,0 +1,52 @@
+.particles-container {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: particleDrift linear infinite;
+}
+
+.particle.dot {
+  background: var(--primary);
+  box-shadow: 0 0 6px var(--primary);
+}
+
+.particle.glow {
+  background: var(--secondary);
+  box-shadow: 0 0 10px var(--secondary), 0 0 20px var(--secondary);
+  filter: blur(0.5px);
+}
+
+@keyframes particleDrift {
+  0% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: var(--start-opacity, 0.15);
+  }
+  25% {
+    transform: translateY(-28px) translateX(14px) scale(1.15);
+  }
+  50% {
+    transform: translateY(-18px) translateX(-10px) scale(0.9);
+    opacity: calc(var(--start-opacity, 0.15) * 2.2);
+  }
+  75% {
+    transform: translateY(-38px) translateX(8px) scale(1.1);
+  }
+  100% {
+    transform: translateY(0px) translateX(0px) scale(1);
+    opacity: var(--start-opacity, 0.15);
+  }
+}
+
+/* Desactivar en mobile para performance */
+@media (max-width: 768px) {
+  .particles-container {
+    display: none !important;
+  }
+}

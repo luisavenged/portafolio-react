@@ -1,0 +1,161 @@
+/* ============================================= */
+/* ANIMACIONES MEJORADAS — agregar en App.css    */
+/* ============================================= */
+
+/* --- REVEAL: variantes por dirección --- */
+/* Uso: agrega la clase junto a .reveal en el JSX */
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.93);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reveal-left.show,
+.reveal-right.show,
+.reveal-scale.show {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* --- REVEAL BASE mejorado (reemplaza el actual) --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- HOVER mejorado para cards --- */
+.service-card,
+.skill-card,
+.project-card,
+.about-point {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.service-card:hover,
+.skill-card:hover,
+.project-card:hover,
+.about-point:hover {
+  transform: translateY(-10px) scale(1.015);
+  box-shadow: 0 28px 60px rgba(37, 99, 235, 0.22);
+}
+
+/* --- ICON animación al hover de la card --- */
+.service-card:hover .icon,
+.skill-card:hover .icon {
+  transform: rotate(-8deg) scale(1.15);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.icon {
+  transition: transform 0.3s ease;
+}
+
+/* --- SECTION transition: fade suave entre secciones --- */
+.section {
+  transition: opacity 0.4s ease;
+}
+
+/* --- PROFILE CARD: mejorar la animación float --- */
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.profile-card {
+  animation: cardFloat 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* --- BADGE: entrada suave --- */
+.badge {
+  animation: badgePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes badgePop {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* --- CONTACT LINKS: hover mejorado --- */
+.contact-link {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.contact-link:hover {
+  transform: translateY(-6px) translateX(4px);
+  box-shadow: 0 20px 45px rgba(37, 99, 235, 0.2);
+}
+
+/* --- BTN: mejorar hover --- */
+.btn {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.28s ease;
+}
+
+.btn.primary:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 45px rgba(37, 99, 235, 0.38);
+}
+
+.btn.secondary:hover {
+  transform: translateY(-5px);
+}
+
+/* --- Mobile: sin animaciones pesadas --- */
+@media (max-width: 768px) {
+  .reveal,
+  .reveal.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .service-card:hover,
+  .skill-card:hover,
+  .project-card:hover,
+  .about-point:hover {
+    transform: none;
+  }
+
+  .profile-card {
+    animation: none;
+  }
+
+  .badge {
+    animation: none;
+  }
+}

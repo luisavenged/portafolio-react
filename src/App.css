@@ -265,15 +265,58 @@ main,
   list-style: none;
 }
 
-.nav-links a {
-  font-size: 14px;
+/* ============================================= */
+/* NAVBAR ACTIVO — reemplaza estilos de .nav-links a en App.css */
+/* ============================================= */
+ 
+.nav-link {
+  position: relative;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--text);
-  transition: 0.2s;
+  color: var(--muted);
+  padding: 6px 11px;
+  border-radius: 999px;
+  transition: color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
 }
-
-.nav-links a:hover {
-  color: var(--primary);
+ 
+.nav-link:hover {
+  color: var(--text);
+  background: var(--border);
+}
+ 
+.nav-link.active {
+  color: white;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  box-shadow: 0 4px 18px rgba(37, 99, 235, 0.35);
+}
+ 
+.nav-indicator {
+  display: none;
+}
+ 
+/* Reducir gap entre links para que entren todos */
+.nav-links {
+  gap: 4px;
+}
+ 
+@media (max-width: 900px) {
+  .nav-links {
+    gap: 6px;
+  }
+ 
+  .nav-link {
+    padding: 10px 18px;
+    width: 100%;
+    display: block;
+    text-align: center;
+    font-size: 14px;
+  }
+ 
+  .nav-link.active {
+    color: white;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+  }
 }
 
 .nav-actions {
@@ -1056,6 +1099,176 @@ body.light .footer span {
   color: var(--muted);
 }
 
+
+
+
+
+/* ============================================= */
+/* ANIMACIONES MEJORADAS — agregar en App.css    */
+/* ============================================= */
+
+/* --- REVEAL: variantes por dirección --- */
+/* Uso: agrega la clase junto a .reveal en el JSX */
+
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-right {
+  opacity: 0;
+  transform: translateX(40px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-scale {
+  opacity: 0;
+  transform: scale(0.93);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.reveal-left.show,
+.reveal-right.show,
+.reveal-scale.show {
+  opacity: 1;
+  transform: translateX(0) scale(1);
+}
+
+/* --- REVEAL BASE mejorado (reemplaza el actual) --- */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* --- HOVER mejorado para cards --- */
+.service-card,
+.skill-card,
+.project-card,
+.about-point {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.service-card:hover,
+.skill-card:hover,
+.project-card:hover,
+.about-point:hover {
+  transform: translateY(-10px) scale(1.015);
+  box-shadow: 0 28px 60px rgba(37, 99, 235, 0.22);
+}
+
+/* --- ICON animación al hover de la card --- */
+.service-card:hover .icon,
+.skill-card:hover .icon {
+  transform: rotate(-8deg) scale(1.15);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.icon {
+  transition: transform 0.3s ease;
+}
+
+/* --- SECTION transition: fade suave entre secciones --- */
+.section {
+  transition: opacity 0.4s ease;
+}
+
+/* --- PROFILE CARD: mejorar la animación float --- */
+@keyframes cardFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+.profile-card {
+  animation: cardFloat 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+/* --- BADGE: entrada suave --- */
+.badge {
+  animation: badgePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes badgePop {
+  from {
+    opacity: 0;
+    transform: scale(0.8) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* --- CONTACT LINKS: hover mejorado --- */
+.contact-link {
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+              border-color 0.3s ease,
+              box-shadow 0.3s ease;
+}
+
+.contact-link:hover {
+  transform: translateY(-6px) translateX(4px);
+  box-shadow: 0 20px 45px rgba(37, 99, 235, 0.2);
+}
+
+/* --- BTN: mejorar hover --- */
+.btn {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.28s ease;
+}
+
+.btn.primary:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 22px 45px rgba(37, 99, 235, 0.38);
+}
+
+.btn.secondary:hover {
+  transform: translateY(-5px);
+}
+
+/* --- Mobile: sin animaciones pesadas --- */
+@media (max-width: 768px) {
+  .reveal,
+  .reveal.show {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .service-card:hover,
+  .skill-card:hover,
+  .project-card:hover,
+  .about-point:hover {
+    transform: none;
+  }
+
+  .profile-card {
+    animation: none;
+  }
+
+  .badge {
+    animation: none;
+  }
+}
+
+
+
+
+
 @media (max-width: 768px) {
   .profile-card {
     padding: 28px 18px;
@@ -1097,5 +1310,91 @@ body.light .footer span {
   .stats span {
     font-size: 11px;
     line-height: 1.2;
+  }
+
+}
+
+.skill-card-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+ 
+.skill-card-top .icon {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+ 
+.skill-info {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+ 
+.skill-info h3 {
+  font-size: 18px;
+  margin: 0;
+}
+ 
+.skill-level-label {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--primary);
+}
+ 
+/* Barra contenedor */
+.skill-bar {
+  margin-top: 14px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+ 
+/* Barra de relleno — empieza en 0%, JS la lleva al nivel real */
+.skill-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transition: width 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: 0 0 8px rgba(96, 165, 250, 0.45);
+}
+ 
+/* Mobile */
+@media (max-width: 768px) {
+  .skill-bar-fill {
+    transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+/* ============================================= */
+/* BOTÓN CV — agregar al final de App.css        */
+/* ============================================= */
+ 
+.btn.cv {
+  color: var(--primary);
+  background: transparent;
+  border: 1.5px solid var(--primary);
+  gap: 7px;
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1),
+              background 0.22s ease,
+              color 0.22s ease,
+              box-shadow 0.22s ease;
+}
+ 
+.btn.cv:hover {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 16px 35px rgba(37, 99, 235, 0.32);
+  transform: translateY(-5px);
+}
+ 
+/* En mobile ocupa todo el ancho como los otros botones */
+@media (max-width: 768px) {
+  .btn.cv {
+    width: 100%;
   }
 }

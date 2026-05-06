@@ -14,7 +14,22 @@ function Contact() {
       return
     }
 
-    alert('Mensaje enviado correctamente. Esto es solo una prueba.')
+    const numeroWhatsApp = '56974739234'
+
+    const texto = `
+Hola Luis, te contacto desde tu portafolio.
+
+Nombre: ${nombre}
+Correo: ${email}
+
+Mensaje:
+${mensaje}
+    `.trim()
+
+    const url = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(texto)}`
+
+    window.open(url, '_blank', 'noopener,noreferrer')
+
     form.reset()
   }
 
@@ -49,9 +64,25 @@ function Contact() {
         </div>
 
         <form className="contact-card reveal" onSubmit={handleSubmit}>
-          <input type="text" name="nombre" placeholder="Tu nombre" />
-          <input type="email" name="email" placeholder="Tu correo" />
-          <textarea name="mensaje" placeholder="Tu mensaje"></textarea>
+          <input
+            type="text"
+            name="nombre"
+            placeholder="Tu nombre"
+            autoComplete="name"
+          />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Tu correo"
+            autoComplete="email"
+          />
+
+          <textarea
+            name="mensaje"
+            placeholder="Tu mensaje"
+          ></textarea>
+
           <button className="btn primary" type="submit">
             Enviar mensaje
           </button>

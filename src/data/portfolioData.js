@@ -65,7 +65,7 @@ export const heroInfo = {
     'Desarrollador Full Stack',
     'Creador de soluciones web profesionales'
   ],
- mobileRole: 'Desarrollador Backend & Frontend enfocado en crear soluciones web modernas, funcionales y profesionales.',
+  mobileRole: 'Desarrollador Backend & Frontend enfocado en crear soluciones web modernas, funcionales y profesionales.',
   description: 'Desarrollo sitios web modernos, responsivos y orientados a resultados. Mi objetivo es crear soluciones digitales claras, funcionales y fáciles de usar para personas, negocios y empresas.',
   avatar: 'LO',
   profileName: 'Luis Francisco Ortúzar Piérola',
@@ -157,34 +157,39 @@ export const skills = [
   {
     icon: '⚡',
     title: 'HTML',
-    description: 'Estructura limpia, semántica y ordenada para sitios web.'
+    description: 'Estructura limpia, semántica y ordenada para sitios web.',
+    level: 90
   },
   {
     icon: '✦',
     title: 'CSS',
-    description: 'Diseños responsivos, modernos y con animaciones visuales.'
+    description: 'Diseños responsivos, modernos y con animaciones visuales.',
+    level: 85
   },
   {
     icon: '⌘',
     title: 'JavaScript',
-    description: 'Interactividad, validaciones, eventos y lógica de interfaz.'
+    description: 'Interactividad, validaciones, eventos y lógica de interfaz.',
+    level: 78
   },
   {
     icon: '⚛',
     title: 'React',
-    description: 'Componentes reutilizables para aplicaciones web profesionales.'
+    description: 'Componentes reutilizables para aplicaciones web profesionales.',
+    level: 72
   },
   {
     icon: '🗄',
     title: 'PostgreSQL',
-    description: 'Consultas, funciones, reportes y manejo de datos.'
+    description: 'Consultas, funciones, reportes y manejo de datos.',
+    level: 68
   },
   {
     icon: '🧩',
     title: 'PHP',
-    description: 'Desarrollo backend, formularios, procesos y sistemas internos.'
+    description: 'Desarrollo backend, formularios, procesos y sistemas internos.',
+    level: 60
   }
-
 ]
 
 export const projects = [
